@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
@@ -232,7 +232,7 @@
       margin-bottom: 10px;
     }
 
-    /* Recuadros con fondo claro para Bandera y Escudo (estilo Himno) */
+    /* Recuadros con fondo claro para Bandera y Escudo */
     .symbol-card {
       background: linear-gradient(180deg, #f8fafc 0%, #ffffff 50%, #f8fafc 100%);
       border: 1px solid #cbd5e1;
@@ -343,7 +343,7 @@
       font-weight: 600;
     }
 
-    /* Reproductor de Himno */
+    /* Reproductor de Himno: estilo diapositiva por estrofa */
     .audio-card {
       background: #f1f5f9;
       border: 1px solid #cbd5e1;
@@ -356,10 +356,40 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
       margin-bottom: 6px;
       font-size: 0.8rem;
       font-weight: 700;
       color: var(--azul-inst);
+    }
+
+    .audio-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-mini {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f3d68;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-mini:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-mini.speed-boost {
+      background: #0f3d68;
+      color: #ffffff;
+      border-color: #0f3d68;
     }
 
     .audio-card audio {
@@ -369,31 +399,52 @@
     }
 
     .anthem-lyrics {
-      font-size: 0.78rem;
-      line-height: 1.44;
-      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 50%, #f8fafc 100%);
-      padding: 10px 12px;
+      font-size: 0.8rem;
+      line-height: 1.48;
+      background: #f8fafc;
+      padding: 12px 14px;
       border-radius: 8px;
       border: 1px solid #cbd5e1;
       border-left: 3px solid var(--azul-inst);
       height: 215px;
-      overflow: hidden;
       position: relative;
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
-      mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+      overflow: hidden;
     }
 
     .himno-credits-track {
-      will-change: transform;
-      padding-top: 24px;
-      padding-bottom: 48px;
+      position: relative;
+      width: 100%;
+      height: 100%;
     }
 
-    .himno-credits-track p {
-      font-size: 0.78rem;
-      line-height: 1.42;
-      margin-bottom: 11px;
+    .himno-diapositiva {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      font-size: 0.8rem;
+      line-height: 1.46;
+      margin-bottom: 0;
       color: var(--texto);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      pointer-events: none;
+    }
+
+    .himno-diapositiva.activa {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .himno-diapositiva--impresion {
+      position: static;
+      display: block;
+      opacity: 1;
+      transform: none;
+      margin-bottom: 10px;
     }
 
     .estrofa-marcador {
@@ -415,36 +466,76 @@
       background: #ffffff;
       border: 1px solid #e2e8f0;
       border-radius: 10px;
-      padding: 14px;
-      margin: 12px 0;
+      padding: 11px 13px;
+      margin: 9px 0;
       text-align: left;
     }
 
     .credit-box p {
-      font-size: 0.82rem;
-      margin-bottom: 7px;
+      font-size: 0.8rem;
+      line-height: 1.38;
+      margin-bottom: 6px;
+    }
+
+    .credit-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .social-box {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 3px solid var(--azul-inst);
+      border-radius: 9px;
+      padding: 8px 11px;
+      margin: 8px 0;
+      text-align: left;
+    }
+
+    .social-box-title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--azul-inst);
+      margin-bottom: 4px;
+    }
+
+    .social-list {
+      list-style: none;
+      font-size: 0.77rem;
+      line-height: 1.36;
+      color: var(--texto);
+    }
+
+    .social-list li {
+      margin-bottom: 2px;
+    }
+
+    .social-list li:last-child {
+      margin-bottom: 0;
     }
 
     .motto {
       font-weight: 700;
       color: var(--azul-inst);
-      font-size: 0.9rem;
-      margin-top: 8px;
+      font-size: 0.85rem;
+      margin-top: 7px;
+      line-height: 1.3;
     }
 
     .lema-concejo-social {
       font-style: italic;
       font-weight: 800;
       color: var(--rojo-inst);
-      font-size: 1.32rem;
+      font-size: 1.24rem;
       line-height: 1.2;
-      margin: 8px 0 10px;
+      margin: 6px 0 8px;
       letter-spacing: 0.01em;
       text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
     }
 
     .history-grid-box {
-      margin-top: 10px;
+      margin-top: 8px;
       text-align: left;
     }
 
@@ -463,7 +554,7 @@
 
     .history-thumb {
       width: 100%;
-      height: 58px;
+      height: 54px;
       object-fit: cover;
       border-radius: 6px;
       border: 1px solid #cbd5e1;
@@ -817,7 +908,6 @@
         margin-bottom: 8px !important;
       }
 
-      /* Tarjetas individuales con fondo claro en Bandera y Escudo al imprimir */
       .print-page .symbol-card {
         background: #f8fafc !important;
         border: 1px solid #cbd5e1 !important;
@@ -884,7 +974,6 @@
         margin-top: 5px !important;
       }
 
-      /* Bandera y Escudo ampliados en impresión */
       .print-page .panel img[alt="Bandera Municipal"] {
         max-height: 112px !important;
         width: auto !important;
@@ -902,54 +991,69 @@
       }
 
       .print-page .concejal-photo {
-        width: 102px !important;
-        height: 102px !important;
-        border-width: 3.5px !important;
+        width: 92px !important;
+        height: 92px !important;
+        border-width: 3px !important;
       }
 
       .print-page .concejo-logo-print {
-        width: 102px !important;
-        max-height: 92px !important;
+        width: 92px !important;
+        max-height: 82px !important;
       }
 
       .print-page .lema-concejo-social {
-        font-size: 1.15rem !important;
-        line-height: 1.2 !important;
-        margin: 5px 0 6px !important;
+        font-size: 1.06rem !important;
+        line-height: 1.15 !important;
+        margin: 3px 0 4px !important;
       }
 
       .print-page .credit-box {
-        padding: 7px 10px !important;
-        margin: 5px 0 !important;
+        padding: 5px 8px !important;
+        margin: 3px 0 !important;
       }
 
       .print-page .credit-box p {
-        font-size: 0.74rem !important;
-        line-height: 1.26 !important;
-        margin-bottom: 6px !important;
+        font-size: 0.68rem !important;
+        line-height: 1.18 !important;
+        margin-bottom: 3px !important;
       }
 
       .print-page .credit-box p:last-child {
         margin-bottom: 0 !important;
       }
 
+      .print-page .social-box {
+        padding: 4px 8px !important;
+        margin: 3px 0 !important;
+      }
+
+      .print-page .social-box-title {
+        font-size: 0.62rem !important;
+        margin-bottom: 2px !important;
+      }
+
+      .print-page .social-list {
+        font-size: 0.66rem !important;
+        line-height: 1.18 !important;
+      }
+
       .print-page .motto {
-        font-size: 0.78rem !important;
-        margin: 5px 0 !important;
-        line-height: 1.25 !important;
+        font-size: 0.72rem !important;
+        margin: 3px 0 !important;
+        line-height: 1.18 !important;
       }
 
       .print-page .history-grid-box {
-        margin-top: 4px !important;
+        margin-top: 3px !important;
       }
 
       .print-page .history-grid-title {
-        font-size: 0.7rem !important;
-        margin-bottom: 5px !important;
+        font-size: 0.65rem !important;
+        margin-bottom: 3px !important;
       }
 
       .print-page .history-grid {
-        gap: 6px !important;
+        gap: 4px !important;
       }
 
       .print-page .print-photo-item {
@@ -962,17 +1066,17 @@
       }
 
       .print-page .print-photo-item .history-thumb {
-        height: 44px !important;
+        height: 36px !important;
         border: none !important;
         border-radius: 0 !important;
       }
 
       .print-page .print-photo-caption {
-        font-size: 0.56rem !important;
-        line-height: 1.15 !important;
+        font-size: 0.52rem !important;
+        line-height: 1.1 !important;
         font-weight: 600 !important;
         color: #1f2937 !important;
-        padding: 2px 4px !important;
+        padding: 1.5px 3px !important;
         text-align: center !important;
         background: #f1f5f9 !important;
       }
@@ -985,8 +1089,6 @@
         height: auto !important;
         max-height: none !important;
         overflow: visible !important;
-        -webkit-mask-image: none !important;
-        mask-image: none !important;
         background: #f8fafc !important;
         border: 1px solid #cbd5e1 !important;
         border-left: 3px solid var(--azul-inst) !important;
@@ -995,18 +1097,21 @@
       }
 
       .print-page .himno-credits-track {
-        transform: none !important;
-        padding-top: 0 !important;
-        padding-bottom: 0 !important;
+        position: static !important;
+        height: auto !important;
       }
 
-      .print-page .himno-credits-track p {
+      .print-page .himno-diapositiva {
+        position: static !important;
+        display: block !important;
+        opacity: 1 !important;
+        transform: none !important;
         font-size: 0.73rem !important;
         line-height: 1.28 !important;
         margin-bottom: 7px !important;
       }
 
-      .print-page .himno-credits-track p:last-child {
+      .print-page .himno-diapositiva:last-child {
         margin-bottom: 0 !important;
       }
 
@@ -1201,7 +1306,7 @@
         </div>
       </section>
 
-      <!-- CARA 5: EL HIMNO CON REPRODUCTOR -->
+      <!-- CARA 5: EL HIMNO CON DIAPOSITIVAS SINCRONIZADAS -->
       <section class="panel" data-face="interior" data-order-desktop="3" data-mobile-index="4">
         <div>
           <div class="tricolor-bar"><span></span><span></span><span></span></div>
@@ -1219,24 +1324,63 @@
           <div class="audio-card">
             <div class="audio-header">
               <span>🎵 Escuchar Himno Municipal</span>
-              <button type="button" id="btnAutoScrollHimno" onclick="toggleAutoScrollHimno()" style="border:1px solid #cbd5e1; background:#ffffff; color:#0f3d68; border-radius:6px; padding:2px 8px; font-size:0.7rem; font-weight:700; cursor:pointer;">
-                📖 Lectura: ON
-              </button>
+              <div class="audio-actions">
+                <button type="button" id="btnVelocidadHimno" class="btn-mini" onclick="ciclarVelocidadHimno()" title="Cambiar velocidad de reproducción (1x, 1.5x, 2x)">
+                  ⏩ 1x
+                </button>
+                <button type="button" id="btnAutoScrollHimno" class="btn-mini" onclick="toggleAutoScrollHimno()">
+                  📖 Lectura: ON
+                </button>
+              </div>
             </div>
             <audio id="himnoAudio" controls preload="metadata">
               <source src="himno-paz-castillo.mp3" type="audio/mpeg" />
+              <source src="himno-paz-castillo_5.mp3" type="audio/mpeg" />
               Tu navegador no soporta la reproducción de audio.
             </audio>
           </div>
 
-          <div class="anthem-lyrics" id="himnoLyrics" title="Pasa el cursor para pausar la lectura automática">
+          <div class="anthem-lyrics" id="himnoLyrics" title="Pasa el cursor para pausar la transición">
             <div class="himno-credits-track" id="himnoCreditsTrack">
-              <p><span class="estrofa-marcador">CORO:</span> En los tiempos remotos llegó / Al Cantón de Santa Lucía / El Padre Marcos Reyes Cueto / Quien fue el Fundador y guía. / Recordemos otros Luchadores / Y también a Blas Paz Castillo / Siendo ellos los protectores / De esta Gran Población.</p>
-              <p><span class="estrofa-marcador">I:</span> La entidad de esta población / Todo debemos recordar con amor / Al Padre Marcos Reyes Cueto / De este pueblo su gran fundador.</p>
-              <p><span class="estrofa-marcador">II:</span> Que viva este pueblo que luchó / Y que inspire el ejemplo y el valor / Que nuestro canto surja por siempre / Al fundador de esta población.</p>
-              <p><span class="estrofa-marcador">III:</span> Gloria al Dr. Francisco Espejo / Quien fue el Gran Jurisconsulto / Creó la constitución de Barcelona / Y por la Patria su vida le dio.</p>
-              <p><span class="estrofa-marcador">IV:</span> La gloria busquemos con amor / Y nuestro canto eleve por siempre / A estos hombres que lucharon con valor / Por la causa de esta población.</p>
-              <p><span class="estrofa-marcador">V:</span> Luciteño que viva por siempre / Este pueblo de Santa Lucía / Que nuestro canto surja vibrante / Y brillante como la luz del día <em>(Al Coro)</em>.</p>
+              <p class="himno-diapositiva" data-stanza="coro-1">
+                <span class="estrofa-marcador">CORO:</span> En el tiempo remoto llegó<br>
+                Al Pariaguán de Santa Lucía<br>
+                El Padre Marcos Reyes Cueto<br>
+                Quien fue el Fundador y guía.<br>
+                Recordemos otros Luchadores<br>
+                Y también a Blas Paz Castillo<br>
+                Siendo ellos los protectores<br>
+                De esta Gran Población.
+              </p>
+              <p class="himno-diapositiva" data-stanza="e1">
+                <span class="estrofa-marcador">ESTROFA I:</span> La identidad de esta población<br>
+                Todo debemos recordar con amor<br>
+                Al Padre Marcos Reyes Cueto<br>
+                De este pueblo su gran fundador.
+              </p>
+              <p class="himno-diapositiva" data-stanza="e2">
+                <span class="estrofa-marcador">ESTROFA II:</span> Gloria al Dr. Francisco Espejo<br>
+                Quien fue el Gran Jurisconsulto<br>
+                Creo la constitución de Barcelona<br>
+                Y por la Patria su vida le dio.
+              </p>
+              <p class="himno-diapositiva" data-stanza="e3">
+                <span class="estrofa-marcador">ESTROFA III:</span> Luciteño que viva por siempre<br>
+                Este pueblo de Santa Lucía<br>
+                Que nuestro canto surja vibrante<br>
+                Y brille como la luz del día.
+              </p>
+              <p class="himno-diapositiva" data-stanza="coro-2">
+                <span class="estrofa-marcador">(AL CORO)</span><br>
+                En el tiempo remoto llegó<br>
+                Al Pariaguán de Santa Lucía<br>
+                El Padre Marcos Reyes Cueto<br>
+                Quien fue el Fundador y guía.<br>
+                Recordemos otros Luchadores<br>
+                Y también a Blas Paz Castillo<br>
+                Siendo ellos los protectores<br>
+                De esta Gran Población.
+              </p>
             </div>
           </div>
         </div>
@@ -1255,7 +1399,7 @@
           <h2>Concejo Municipal de Paz Castillo</h2>
           <div class="subtitle">Comisión Permanente de Educación y Cultura</div>
 
-          <div style="display:flex; align-items:center; justify-content:center; gap:14px; margin:10px auto 6px;">
+          <div style="display:flex; align-items:center; justify-content:center; gap:14px; margin:8px auto 5px;">
             <div class="zoomable-wrap zoomable-wrap--avatar" onclick="abrirFoto(this.querySelector('img'))" title="Ampliar retrato">
               <img class="concejal-photo"
                    src="concejal.jpg"
@@ -1263,7 +1407,7 @@
                    data-titulo="Concejal Marcos Tulio Correa Barrios"
                    data-resena="Presidente de la Comisión Permanente de Educación y Cultura del Concejo Municipal de Paz Castillo, Santa Lucía del Tuy."
                    onerror="tryNextExt(this, 'concejal')"
-                   style="margin:0; width:126px; height:126px; border-width:4px; cursor:zoom-in; box-shadow:0 6px 16px rgba(15,61,104,0.22);">
+                   style="margin:0; width:116px; height:116px; border-width:4px; cursor:zoom-in; box-shadow:0 6px 16px rgba(15,61,104,0.22);">
               <span class="zoom-badge" aria-hidden="true">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
               </span>
@@ -1272,7 +1416,7 @@
                  src="logo-concejo.png"
                  alt="Logo Concejo Municipal de Paz Castillo"
                  onerror="tryNextExt(this, 'logo-concejo')"
-                 style="width:124px; max-height:112px; object-fit:contain;">
+                 style="width:114px; max-height:102px; object-fit:contain;">
           </div>
 
           <div class="lema-concejo-social">
@@ -1282,7 +1426,16 @@
           <div class="credit-box">
             <p><strong>Presidente de la Comisión:</strong><br>Concejal Marcos Tulio Correa Barrios</p>
             <p><strong>Jurisdicción:</strong><br>Santa Lucía del Tuy, Municipio Paz Castillo, Estado Bolivariano de Miranda</p>
-            <p style="margin-bottom:0;"><strong>Edición:</strong><br>Material divulgativo cultural y educativo • 2026</p>
+            <p><strong>Edición:</strong><br>Material divulgativo cultural y educativo • 2026</p>
+          </div>
+
+          <div class="social-box">
+            <div class="social-box-title">Redes Sociales Institucionales</div>
+            <ul class="social-list">
+              <li><strong>Facebook:</strong> Concejo Paz Castillo</li>
+              <li><strong>Instagram:</strong> @concejompalpazcastillo</li>
+              <li><strong>X:</strong> @CMpazcastillo</li>
+            </ul>
           </div>
 
           <div class="motto">
@@ -1432,6 +1585,10 @@
         p.style.display = 'flex';
         sheet.appendChild(p);
       });
+
+      if (view === 'interior' && typeof sincronizarDiapositivaHimno === 'function') {
+        sincronizarDiapositivaHimno();
+      }
     }
 
     function printBrochure() {
@@ -1454,21 +1611,17 @@
           clone.classList.remove('hidden', 'mobile-active');
           clone.style.display = 'flex';
 
-          const trackClone = clone.querySelector('#himnoCreditsTrack');
-          if (trackClone) {
-            trackClone.style.transform = 'none';
-            trackClone.style.paddingTop = '0';
-            trackClone.style.paddingBottom = '0';
-          }
-
           const lyricsClone = clone.querySelector('#himnoLyrics');
           if (lyricsClone) {
             lyricsClone.style.height = 'auto';
-            lyricsClone.style.maxHeight = 'none';
             lyricsClone.style.overflow = 'visible';
-            lyricsClone.style.webkitMaskImage = 'none';
-            lyricsClone.style.maskImage = 'none';
           }
+
+          const slidesClone = clone.querySelectorAll('.himno-diapositiva');
+          slidesClone.forEach(slide => {
+            slide.classList.remove('activa');
+            slide.classList.add('himno-diapositiva--impresion');
+          });
 
           const historyTitleClone = clone.querySelector('.history-grid-title');
           if (historyTitleClone) {
@@ -1530,6 +1683,9 @@
         p.classList.toggle('mobile-active', idx === mobileIndex);
       });
       buildDots();
+      if (mobileIndex === 4 && typeof sincronizarDiapositivaHimno === 'function') {
+        sincronizarDiapositivaHimno();
+      }
     }
 
     function changeSlide(step) {
@@ -1579,16 +1735,44 @@
       }
     });
 
-    // Desplazamiento tipo créditos de película sincronizado con el Himno Municipal
+    // Presentación tipo diapositivas sincronizada con la pista de audio
     const himnoAudio = document.getElementById('himnoAudio');
     const himnoLyrics = document.getElementById('himnoLyrics');
-    const himnoCreditsTrack = document.getElementById('himnoCreditsTrack');
     const btnAutoScrollHimno = document.getElementById('btnAutoScrollHimno');
+    const btnVelocidadHimno = document.getElementById('btnVelocidadHimno');
+    const diapositivasHimno = Array.from(document.querySelectorAll('#himnoCreditsTrack .himno-diapositiva'));
+
+    const DIAPOSITIVAS_TIMING = [
+      { id: 'coro-1', desde: 26.0,  hasta: 64.0  },
+      { id: 'e1',     desde: 64.0,  hasta: 83.0  },
+      { id: 'e2',     desde: 83.0,  hasta: 102.0 },
+      { id: 'e3',     desde: 102.0, hasta: 122.0 },
+      { id: 'coro-2', desde: 122.0, hasta: 999.0 }
+    ];
+
+    const VELOCIDADES = [1, 1.5, 2];
+    let indiceVelocidad = 0;
+
+    function actualizarBotonVelocidad() {
+      if (!btnVelocidadHimno) return;
+      const vel = VELOCIDADES[indiceVelocidad];
+      btnVelocidadHimno.textContent = `⏩ ${vel}x`;
+      btnVelocidadHimno.classList.toggle('speed-boost', vel > 1);
+    }
+
+    function ciclarVelocidadHimno() {
+      indiceVelocidad = (indiceVelocidad + 1) % VELOCIDADES.length;
+      const vel = VELOCIDADES[indiceVelocidad];
+      if (himnoAudio) {
+        himnoAudio.playbackRate = vel;
+      }
+      actualizarBotonVelocidad();
+      sincronizarDiapositivaHimno();
+    }
 
     let lecturaActiva = true;
     let pausaPorCursor = false;
-    let rafCreditos = null;
-    const INICIO_CANTO_SEG = 23;
+    let rafDiapositiva = null;
 
     function actualizarBotonLectura() {
       if (!btnAutoScrollHimno) return;
@@ -1597,105 +1781,110 @@
       btnAutoScrollHimno.style.color = lecturaActiva ? '#0f3d68' : '#475569';
     }
 
-    function aplicarPosicionCreditos() {
-      if (!himnoAudio || !himnoLyrics || !himnoCreditsTrack) return;
+    function mostrarDiapositiva(indice) {
+      diapositivasHimno.forEach((el, idx) => {
+        el.classList.toggle('activa', idx === indice);
+      });
+    }
 
-      const altoContenedor = himnoLyrics.clientHeight;
-      const altoPista = himnoCreditsTrack.scrollHeight;
-      const recorridoTotal = altoContenedor + altoPista;
+    function sincronizarDiapositivaHimno() {
+      if (!himnoAudio || !diapositivasHimno.length) return;
 
       if (!lecturaActiva) {
-        himnoCreditsTrack.style.transform = 'translateY(0px)';
+        mostrarDiapositiva(0);
         return;
       }
 
-      const duracionTotal = (himnoAudio.duration && isFinite(himnoAudio.duration) && himnoAudio.duration > INICIO_CANTO_SEG)
-        ? himnoAudio.duration
-        : 215;
+      if (pausaPorCursor) return;
 
-      const tiempoActual = himnoAudio.currentTime || 0;
-      let progreso = 0;
+      const segundoActual = himnoAudio.currentTime || 0;
+      let indiceActiva = -1;
 
-      if (tiempoActual > INICIO_CANTO_SEG) {
-        const duracionCanto = Math.max(10, duracionTotal - INICIO_CANTO_SEG);
-        progreso = Math.min(1, (tiempoActual - INICIO_CANTO_SEG) / duracionCanto);
+      for (let i = 0; i < DIAPOSITIVAS_TIMING.length; i++) {
+        const tramo = DIAPOSITIVAS_TIMING[i];
+        if (segundoActual >= tramo.desde && segundoActual < tramo.hasta) {
+          indiceActiva = i;
+          break;
+        }
       }
 
-      const posicionY = altoContenedor - progreso * recorridoTotal;
-      himnoCreditsTrack.style.transform = `translateY(${posicionY.toFixed(2)}px)`;
+      mostrarDiapositiva(indiceActiva);
     }
 
-    function cicloCreditos() {
+    function loopDiapositivas() {
       if (!himnoAudio || himnoAudio.paused || himnoAudio.ended || !lecturaActiva || pausaPorCursor) {
-        rafCreditos = null;
+        rafDiapositiva = null;
         return;
       }
-      aplicarPosicionCreditos();
-      rafCreditos = requestAnimationFrame(cicloCreditos);
+      sincronizarDiapositivaHimno();
+      rafDiapositiva = requestAnimationFrame(loopDiapositivas);
     }
 
-    function iniciarCreditos() {
+    function iniciarLoopDiapositivas() {
       if (!lecturaActiva || pausaPorCursor) return;
-      if (rafCreditos) cancelAnimationFrame(rafCreditos);
-      rafCreditos = requestAnimationFrame(cicloCreditos);
+      if (rafDiapositiva) cancelAnimationFrame(rafDiapositiva);
+      rafDiapositiva = requestAnimationFrame(loopDiapositivas);
     }
 
-    function detenerCreditos() {
-      if (rafCreditos) {
-        cancelAnimationFrame(rafCreditos);
-        rafCreditos = null;
+    function detenerLoopDiapositivas() {
+      if (rafDiapositiva) {
+        cancelAnimationFrame(rafDiapositiva);
+        rafDiapositiva = null;
       }
     }
 
     function toggleAutoScrollHimno() {
       lecturaActiva = !lecturaActiva;
       actualizarBotonLectura();
-      if (lecturaActiva) {
-        aplicarPosicionCreditos();
-        if (himnoAudio && !himnoAudio.paused && !himnoAudio.ended) {
-          iniciarCreditos();
-        }
+      sincronizarDiapositivaHimno();
+      if (lecturaActiva && himnoAudio && !himnoAudio.paused && !himnoAudio.ended) {
+        iniciarLoopDiapositivas();
       } else {
-        detenerCreditos();
-        if (himnoCreditsTrack) {
-          himnoCreditsTrack.style.transform = 'translateY(0px)';
-        }
+        detenerLoopDiapositivas();
       }
     }
 
-    if (himnoAudio && himnoLyrics && himnoCreditsTrack) {
+    if (himnoAudio && himnoLyrics) {
+      actualizarBotonVelocidad();
       actualizarBotonLectura();
-      aplicarPosicionCreditos();
+      mostrarDiapositiva(-1);
 
-      himnoAudio.addEventListener('loadedmetadata', aplicarPosicionCreditos);
-      himnoAudio.addEventListener('play', iniciarCreditos);
-      himnoAudio.addEventListener('timeupdate', aplicarPosicionCreditos);
-      himnoAudio.addEventListener('seeked', aplicarPosicionCreditos);
-      himnoAudio.addEventListener('pause', detenerCreditos);
-      himnoAudio.addEventListener('ended', () => {
-        detenerCreditos();
-        if (lecturaActiva) {
-          const posicionFinal = -himnoCreditsTrack.scrollHeight;
-          himnoCreditsTrack.style.transform = `translateY(${posicionFinal}px)`;
+      himnoAudio.addEventListener('ratechange', () => {
+        const idx = VELOCIDADES.indexOf(himnoAudio.playbackRate);
+        if (idx !== -1) {
+          indiceVelocidad = idx;
+          actualizarBotonVelocidad();
         }
+      });
+
+      himnoAudio.addEventListener('play', () => {
+        himnoAudio.playbackRate = VELOCIDADES[indiceVelocidad];
+        sincronizarDiapositivaHimno();
+        iniciarLoopDiapositivas();
+      });
+      himnoAudio.addEventListener('timeupdate', sincronizarDiapositivaHimno);
+      himnoAudio.addEventListener('seeked', sincronizarDiapositivaHimno);
+      himnoAudio.addEventListener('pause', () => {
+        detenerLoopDiapositivas();
+        sincronizarDiapositivaHimno();
+      });
+      himnoAudio.addEventListener('ended', () => {
+        detenerLoopDiapositivas();
+        mostrarDiapositiva(-1);
       });
 
       himnoLyrics.addEventListener('mouseenter', () => {
         pausaPorCursor = true;
-        detenerCreditos();
+        detenerLoopDiapositivas();
       });
 
       himnoLyrics.addEventListener('mouseleave', () => {
         pausaPorCursor = false;
+        sincronizarDiapositivaHimno();
         if (lecturaActiva && !himnoAudio.paused && !himnoAudio.ended) {
-          iniciarCreditos();
+          iniciarLoopDiapositivas();
         }
       });
-
-      himnoLyrics.addEventListener('touchstart', () => {
-        pausaPorCursor = true;
-        detenerCreditos();
-      }, { passive: true });
     }
   </script>
 </body>
