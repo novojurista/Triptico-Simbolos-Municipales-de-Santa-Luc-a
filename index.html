@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
@@ -312,10 +312,11 @@
     }
 
     .concejal-photo {
-      width: 120px;
-      height: 120px;
+      width: 132px;
+      height: 132px;
       object-fit: cover;
-      border-radius: 50%;
+      object-position: top center;
+      border-radius: 8px;
       border: 3px solid var(--dorado);
       margin: 8px auto;
       display: block;
@@ -573,7 +574,7 @@
     .zoomable-wrap--avatar {
       display: inline-block;
       width: auto;
-      border-radius: 50%;
+      border-radius: 8px;
     }
 
     .zoom-badge {
@@ -825,7 +826,7 @@
         height: 19.6cm !important;
         min-height: 0 !important;
         max-height: 19.6cm !important;
-        padding: 0.42cm 0.4cm !important;
+        padding: 0.34cm 0.36cm !important;
         border-right: 0.5pt dashed #94a3b8 !important;
         box-shadow: none !important;
         overflow: hidden !important;
@@ -887,6 +888,7 @@
 
       .print-page .back-panel .tag {
         align-self: center !important;
+        margin-bottom: 1px !important;
       }
 
       .print-page h2 {
@@ -895,11 +897,20 @@
         margin-bottom: 1px !important;
       }
 
+      .print-page .back-panel h2 {
+        font-size: 1.06rem !important;
+      }
+
       .print-page .subtitle {
         font-size: 0.84rem !important;
         line-height: 1.2 !important;
         margin-top: 0 !important;
         margin-bottom: 5px !important;
+      }
+
+      .print-page .back-panel .subtitle {
+        font-size: 0.72rem !important;
+        margin-bottom: 1.5px !important;
       }
 
       .print-page p {
@@ -958,20 +969,31 @@
         margin-bottom: 6px !important;
       }
 
+      .print-page .back-panel .tricolor-bar {
+        margin-bottom: 1px !important;
+      }
+
+      /* Fotos históricas enteras (sin recorte) y con título en impresión */
       .print-page .panel figure {
-        margin: 8px 0 !important;
+        margin: 6px 0 !important;
       }
 
       .print-page .panel figure img {
-        max-height: 155px !important;
         width: 100% !important;
-        object-fit: cover !important;
+        height: auto !important;
+        max-height: 225px !important;
+        object-fit: contain !important;
+        background: #f1f5f9 !important;
+        border-radius: 6px !important;
         margin: 0 auto !important;
+        padding: 2px !important;
       }
 
       .print-page .panel figure figcaption {
         font-size: 0.72rem !important;
-        margin-top: 5px !important;
+        font-weight: 700 !important;
+        color: #111827 !important;
+        margin-top: 4px !important;
       }
 
       .print-page .panel img[alt="Bandera Municipal"] {
@@ -990,32 +1012,37 @@
         margin: 3px auto !important;
       }
 
+      /* Retrato cuadrado dorado y Logo del Concejo en impresión */
       .print-page .concejal-photo {
-        width: 92px !important;
-        height: 92px !important;
-        border-width: 3px !important;
+        width: 148px !important;
+        height: 148px !important;
+        object-fit: cover !important;
+        object-position: top center !important;
+        border-radius: 8px !important;
+        border: 3.5px solid var(--dorado) !important;
+        box-shadow: 0 4px 12px rgba(15, 61, 104, 0.28) !important;
       }
 
       .print-page .concejo-logo-print {
         width: 92px !important;
-        max-height: 82px !important;
+        max-height: 86px !important;
       }
 
       .print-page .lema-concejo-social {
-        font-size: 1.06rem !important;
-        line-height: 1.15 !important;
-        margin: 3px 0 4px !important;
+        font-size: 0.94rem !important;
+        line-height: 1.08 !important;
+        margin: 1.5px 0 !important;
       }
 
       .print-page .credit-box {
-        padding: 5px 8px !important;
-        margin: 3px 0 !important;
+        padding: 3px 7px !important;
+        margin: 2px 0 !important;
       }
 
       .print-page .credit-box p {
         font-size: 0.68rem !important;
         line-height: 1.18 !important;
-        margin-bottom: 3px !important;
+        margin-bottom: 1.5px !important;
       }
 
       .print-page .credit-box p:last-child {
@@ -1023,36 +1050,39 @@
       }
 
       .print-page .social-box {
-        padding: 4px 8px !important;
-        margin: 3px 0 !important;
+        padding: 3px 7px !important;
+        margin: 2px 0 !important;
       }
 
       .print-page .social-box-title {
         font-size: 0.62rem !important;
-        margin-bottom: 2px !important;
+        margin-bottom: 1px !important;
       }
 
       .print-page .social-list {
         font-size: 0.66rem !important;
-        line-height: 1.18 !important;
+        line-height: 1.16 !important;
       }
 
       .print-page .motto {
-        font-size: 0.72rem !important;
-        margin: 3px 0 !important;
-        line-height: 1.18 !important;
+        font-size: 0.70rem !important;
+        margin: 2px 0 !important;
+        line-height: 1.12 !important;
       }
 
+      /* Dos fotos históricas una arriba de la otra en impresión */
       .print-page .history-grid-box {
-        margin-top: 3px !important;
+        margin-top: 2px !important;
       }
 
       .print-page .history-grid-title {
-        font-size: 0.65rem !important;
-        margin-bottom: 3px !important;
+        font-size: 0.68rem !important;
+        margin-bottom: 2.5px !important;
       }
 
       .print-page .history-grid {
+        display: flex !important;
+        flex-direction: column !important;
         gap: 4px !important;
       }
 
@@ -1060,25 +1090,36 @@
         display: flex !important;
         flex-direction: column !important;
         background: #ffffff !important;
-        border: 1px solid #cbd5e1 !important;
+        border: 0.6pt solid #cbd5e1 !important;
         border-radius: 5px !important;
         overflow: hidden !important;
       }
 
       .print-page .print-photo-item .history-thumb {
-        height: 36px !important;
+        width: 100% !important;
+        height: 86px !important;
+        min-height: 86px !important;
+        object-fit: contain !important;
+        background: #f1f5f9 !important;
         border: none !important;
         border-radius: 0 !important;
+        padding: 1px !important;
+      }
+
+      .print-page .print-photo-item--ruta .history-thumb {
+        height: 112px !important;
+        min-height: 112px !important;
       }
 
       .print-page .print-photo-caption {
-        font-size: 0.52rem !important;
-        line-height: 1.1 !important;
-        font-weight: 600 !important;
-        color: #1f2937 !important;
-        padding: 1.5px 3px !important;
+        font-size: 0.60rem !important;
+        line-height: 1.12 !important;
+        font-weight: 700 !important;
+        color: #111827 !important;
+        padding: 2px 4px !important;
         text-align: center !important;
         background: #f1f5f9 !important;
+        border-top: 0.5pt solid #e2e8f0 !important;
       }
 
       .print-page .anthem-lyrics {
@@ -1117,6 +1158,12 @@
 
       .print-page .estrofa-marcador {
         font-size: 0.79rem !important;
+      }
+
+      .print-page .back-panel .panel-footer {
+        margin-top: auto !important;
+        padding-top: 2px !important;
+        font-size: 0.62rem !important;
       }
 
       .print-page .panel-footer {
@@ -1237,7 +1284,7 @@
                 Ampliar
               </span>
             </div>
-            <figcaption style="font-size:0.74rem; color:#4b5563; margin-top:4px;">Santa Lucía de Antaño — Fotografía histórica</figcaption>
+            <figcaption style="font-size:0.74rem; color:#4b5563; margin-top:4px;">Vista Aérea de Santa Lucía (1953)</figcaption>
           </figure>
         </div>
         <div class="panel-footer">
@@ -1328,9 +1375,6 @@
                 <button type="button" id="btnVelocidadHimno" class="btn-mini" onclick="ciclarVelocidadHimno()" title="Cambiar velocidad de reproducción (1x, 1.5x, 2x)">
                   ⏩ 1x
                 </button>
-                <button type="button" id="btnAutoScrollHimno" class="btn-mini" onclick="toggleAutoScrollHimno()">
-                  📖 Lectura: ON
-                </button>
               </div>
             </div>
             <audio id="himnoAudio" controls preload="metadata">
@@ -1399,7 +1443,7 @@
           <h2>Concejo Municipal de Paz Castillo</h2>
           <div class="subtitle">Comisión Permanente de Educación y Cultura</div>
 
-          <div style="display:flex; align-items:center; justify-content:center; gap:14px; margin:8px auto 5px;">
+          <div style="display:flex; align-items:center; justify-content:center; gap:14px; margin:8px auto 6px;">
             <div class="zoomable-wrap zoomable-wrap--avatar" onclick="abrirFoto(this.querySelector('img'))" title="Ampliar retrato">
               <img class="concejal-photo"
                    src="concejal.jpg"
@@ -1407,7 +1451,7 @@
                    data-titulo="Concejal Marcos Tulio Correa Barrios"
                    data-resena="Presidente de la Comisión Permanente de Educación y Cultura del Concejo Municipal de Paz Castillo, Santa Lucía del Tuy."
                    onerror="tryNextExt(this, 'concejal')"
-                   style="margin:0; width:116px; height:116px; border-width:4px; cursor:zoom-in; box-shadow:0 6px 16px rgba(15,61,104,0.22);">
+                   style="margin:0; width:132px; height:132px; border-radius:8px; border:3px solid var(--dorado); cursor:zoom-in; box-shadow:0 6px 16px rgba(15,61,104,0.22);">
               <span class="zoom-badge" aria-hidden="true">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
               </span>
@@ -1416,7 +1460,7 @@
                  src="logo-concejo.png"
                  alt="Logo Concejo Municipal de Paz Castillo"
                  onerror="tryNextExt(this, 'logo-concejo')"
-                 style="width:114px; max-height:102px; object-fit:contain;">
+                 style="width:104px; max-height:94px; object-fit:contain;">
           </div>
 
           <div class="lema-concejo-social">
@@ -1460,7 +1504,7 @@
 
               <div class="zoomable-wrap" onclick="abrirFoto(this.querySelector('img'))">
                 <img class="history-thumb" src="antano-2.jpg"
-                     alt="Estación del ferrocarril — otra vista"
+                     alt="Estación del Ferrocarril (Vista Complementaria)"
                      data-titulo="Estación del Ferrocarril (Vista Complementaria)"
                      data-resena="Otra perspectiva de época que documenta la infraestructura ferroviaria y el entorno urbano luciteño."
                      onerror="tryNextExt(this, 'antano-2')">
@@ -1471,7 +1515,7 @@
 
               <div class="zoomable-wrap" onclick="abrirFoto(this.querySelector('img'))">
                 <img class="history-thumb" src="antano-3.jpg"
-                     alt="Estación del ferrocarril de Santa Lucía"
+                     alt="Estación del Ferrocarril de Santa Lucía"
                      data-titulo="Estación del Ferrocarril de Santa Lucía"
                      data-resena="Perspectiva de época que documenta la infraestructura ferroviaria y el movimiento en Santa Lucía."
                      onerror="tryNextExt(this, 'antano-3')">
@@ -1628,27 +1672,26 @@
             historyTitleClone.textContent = 'Santa Lucía de Antaño • Memoria Fotográfica';
           }
 
-          const thumbsClone = clone.querySelectorAll('.history-thumb');
-          thumbsClone.forEach(img => {
-            const wrapper = document.createElement('div');
-            wrapper.className = 'print-photo-item';
+          const gridClone = clone.querySelector('.history-grid');
+          if (gridClone) {
+            const thumbsClone = Array.from(gridClone.querySelectorAll('.history-thumb'));
+            // En impresión se muestran solo una foto de la estación (antano-3) y la ruta (antano-4)
+            const selectedThumbs = thumbsClone.filter((_, idx) => idx === 2 || idx === 3);
+            gridClone.innerHTML = '';
 
-            const caption = document.createElement('div');
-            caption.className = 'print-photo-caption';
-            caption.textContent = img.dataset.titulo || img.alt || 'Fotografía histórica';
+            selectedThumbs.forEach((img, selIdx) => {
+              const wrapper = document.createElement('div');
+              wrapper.className = 'print-photo-item' + (selIdx === 1 ? ' print-photo-item--ruta' : '');
 
-            const parentWrap = img.closest('.zoomable-wrap');
-            if (parentWrap) {
-              parentWrap.parentNode.insertBefore(wrapper, parentWrap);
-              wrapper.appendChild(img);
+              const caption = document.createElement('div');
+              caption.className = 'print-photo-caption';
+              caption.textContent = img.dataset.titulo || img.alt || 'Fotografía histórica';
+
+              wrapper.appendChild(img.cloneNode(true));
               wrapper.appendChild(caption);
-              parentWrap.remove();
-            } else {
-              img.parentNode.insertBefore(wrapper, img);
-              wrapper.appendChild(img);
-              wrapper.appendChild(caption);
-            }
-          });
+              gridClone.appendChild(wrapper);
+            });
+          }
 
           pageDiv.appendChild(clone);
         });
@@ -1738,7 +1781,6 @@
     // Presentación tipo diapositivas sincronizada con la pista de audio
     const himnoAudio = document.getElementById('himnoAudio');
     const himnoLyrics = document.getElementById('himnoLyrics');
-    const btnAutoScrollHimno = document.getElementById('btnAutoScrollHimno');
     const btnVelocidadHimno = document.getElementById('btnVelocidadHimno');
     const diapositivasHimno = Array.from(document.querySelectorAll('#himnoCreditsTrack .himno-diapositiva'));
 
@@ -1772,16 +1814,8 @@
       sincronizarDiapositivaHimno();
     }
 
-    let lecturaActiva = true;
     let pausaPorCursor = false;
     let rafDiapositiva = null;
-
-    function actualizarBotonLectura() {
-      if (!btnAutoScrollHimno) return;
-      btnAutoScrollHimno.textContent = lecturaActiva ? '📖 Lectura: ON' : '📖 Lectura: OFF';
-      btnAutoScrollHimno.style.background = lecturaActiva ? '#ffffff' : '#e2e8f0';
-      btnAutoScrollHimno.style.color = lecturaActiva ? '#0f3d68' : '#475569';
-    }
 
     function mostrarDiapositiva(indice) {
       diapositivasHimno.forEach((el, idx) => {
@@ -1790,14 +1824,7 @@
     }
 
     function sincronizarDiapositivaHimno() {
-      if (!himnoAudio || !diapositivasHimno.length) return;
-
-      if (!lecturaActiva) {
-        mostrarDiapositiva(0);
-        return;
-      }
-
-      if (pausaPorCursor) return;
+      if (!himnoAudio || !diapositivasHimno.length || pausaPorCursor) return;
 
       const segundoActual = himnoAudio.currentTime || 0;
       let indiceActiva = -1;
@@ -1814,7 +1841,7 @@
     }
 
     function loopDiapositivas() {
-      if (!himnoAudio || himnoAudio.paused || himnoAudio.ended || !lecturaActiva || pausaPorCursor) {
+      if (!himnoAudio || himnoAudio.paused || himnoAudio.ended || pausaPorCursor) {
         rafDiapositiva = null;
         return;
       }
@@ -1823,7 +1850,7 @@
     }
 
     function iniciarLoopDiapositivas() {
-      if (!lecturaActiva || pausaPorCursor) return;
+      if (pausaPorCursor) return;
       if (rafDiapositiva) cancelAnimationFrame(rafDiapositiva);
       rafDiapositiva = requestAnimationFrame(loopDiapositivas);
     }
@@ -1835,20 +1862,8 @@
       }
     }
 
-    function toggleAutoScrollHimno() {
-      lecturaActiva = !lecturaActiva;
-      actualizarBotonLectura();
-      sincronizarDiapositivaHimno();
-      if (lecturaActiva && himnoAudio && !himnoAudio.paused && !himnoAudio.ended) {
-        iniciarLoopDiapositivas();
-      } else {
-        detenerLoopDiapositivas();
-      }
-    }
-
     if (himnoAudio && himnoLyrics) {
       actualizarBotonVelocidad();
-      actualizarBotonLectura();
       mostrarDiapositiva(-1);
 
       himnoAudio.addEventListener('ratechange', () => {
@@ -1883,7 +1898,7 @@
       himnoLyrics.addEventListener('mouseleave', () => {
         pausaPorCursor = false;
         sincronizarDiapositivaHimno();
-        if (lecturaActiva && !himnoAudio.paused && !himnoAudio.ended) {
+        if (!himnoAudio.paused && !himnoAudio.ended) {
           iniciarLoopDiapositivas();
         }
       });
