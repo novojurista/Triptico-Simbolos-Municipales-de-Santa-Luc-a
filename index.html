@@ -428,8 +428,8 @@
       margin-bottom: 0;
       color: var(--texto);
       opacity: 0;
-      transform: translateY(6px);
-      transition: opacity 0.4s ease, transform 0.4s ease;
+      transform: translateY(4px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
       pointer-events: none;
     }
 
@@ -1742,12 +1742,14 @@
     const btnVelocidadHimno = document.getElementById('btnVelocidadHimno');
     const diapositivasHimno = Array.from(document.querySelectorAll('#himnoCreditsTrack .himno-diapositiva'));
 
+    // Margen de cierre (+1.5 s) en cada estrofa para evitar que desaparezca
+    // antes de acabar la última palabra en reproducción web/GitHub Pages.
     const DIAPOSITIVAS_TIMING = [
-      { id: 'coro-1', desde: 26.0,  hasta: 64.0  },
-      { id: 'e1',     desde: 64.0,  hasta: 83.0  },
-      { id: 'e2',     desde: 83.0,  hasta: 102.0 },
-      { id: 'e3',     desde: 102.0, hasta: 122.0 },
-      { id: 'coro-2', desde: 122.0, hasta: 999.0 }
+      { id: 'coro-1', desde: 26.0,  hasta: 65.5  },
+      { id: 'e1',     desde: 65.5,  hasta: 84.5  },
+      { id: 'e2',     desde: 84.5,  hasta: 103.5 },
+      { id: 'e3',     desde: 103.5, hasta: 123.5 },
+      { id: 'coro-2', desde: 123.5, hasta: 999.0 }
     ];
 
     const VELOCIDADES = [1, 1.5, 2];
